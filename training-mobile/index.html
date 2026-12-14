@@ -23,7 +23,7 @@ label{display:block;font-size:.935rem;color:#325d52;margin:.65rem 0}input,select
 <footer>3HFIT　/　学员教材<br><span id="memo">课堂笔记仅保存在当前浏览器</span></footer></div>
 <script>'use strict';
 const $=id=>document.getElementById(id),qa=s=>Array.from(document.querySelectorAll(s));
-const registry={"mb": "5a08f8be4158df488d6ad61faa.bin", "kb": "3df5439194f8e19c1f47fb5fd9.bin"};
+const registry={"mb": "e94846b0791408798b32af4d19.bin", "kb": "2c47223c5495a4201b35c08a91.bin"};
 const args=location.hash.slice(1).match(/^(mb|kb)([A-Za-z0-9_-]{32})(?:[.](\d{1,2}))?$/);
 let course,unlock,book,active=null,current='',playing=null,version=0,observed=[],pending=new Map(),cache=new Map(),images=new Map(),scrollTopBefore=0;
 function from64(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
@@ -37,7 +37,7 @@ async function read(name){
    const controller=new AbortController(),tm=setTimeout(()=>controller.abort(),20000);
    try{
     const res=await fetch('./'+name,{credentials:'omit',signal:controller.signal,cache:pass?'reload':'default'});
-    if(!res.ok)throw Error('download');
+    if(!res.ok)throw Error('HTTP '+res.status);
     const raw=new Uint8Array(await res.arrayBuffer());
     const data=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},unlock,raw.subarray(12)));
     cache.set(name,data);
@@ -168,10 +168,10 @@ async function boot(){
  course=args[1];
  if(!window.crypto||!crypto.subtle){$('status').textContent='请用手机系统浏览器打开完整链接。';return}
  try{
-  unlock=await crypto.subtle.importKey('raw',from64(args[2]),'AES-GCM',false,['decrypt']);
+  unlock=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',from64(args[2])),'AES-GCM',false,['decrypt']);
   book=JSON.parse(new TextDecoder().decode(await read(registry[course])));
   ready();
- }catch(e){$('status').textContent='教材未能载入。请确认链接完整，或点击重试。';$('retry').hidden=false}
+ }catch(e){console.error(e.name,e.message);$('status').textContent='教材未能载入。请确认链接完整，或点击重试。';$('retry').hidden=false}
 }
 window.addEventListener('hashchange',()=>location.reload());
 boot();
