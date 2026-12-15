@@ -28,7 +28,7 @@ label{display:block;font-size:.935rem;color:#325d52;margin:.65rem 0}input,select
 <footer>3HFIT　/　学员教材<br><span id="memo">课堂笔记仅保存在当前浏览器</span></footer></div>
 <script>'use strict';
 const $=id=>document.getElementById(id),qa=s=>Array.from(document.querySelectorAll(s));
-const registry={"br": "34f2e1e62226f8eca790896b94.bin"};
+const registry={"br": "aeea49c15ab3ad7e55d73aeed4.bin"};
 const args=location.hash.slice(1).match(/^(br)([A-Za-z0-9_-]{32})(?:[.](\d{1,2}))?$/);
 let course,unlock,book,active=null,current='',playing=null,version=0,observed=[],pending=new Map(),cache=new Map(),images=new Map(),scrollTopBefore=0;
 function from64(s){return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
